@@ -20,7 +20,7 @@ fy = 605.49938   # focal length in y (pixels)
 cx = img_w / 2   # principal point x
 cy = img_h / 2   # principal point y
 
-H_real = 0.29  # Real object height in meters (e.g., 15 cm)
+H_real = 0.29  # Real object height in meters
 # ---- Depth estimate (meters) from camera to object ----
 bbox_height = img_h - top_px - bottom_px
 Z = (fy * H_real) / bbox_height
