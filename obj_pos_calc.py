@@ -20,11 +20,14 @@ fy = 605.49938   # focal length in y (pixels)
 cx = img_w / 2   # principal point x
 cy = img_h / 2   # principal point y
 
+H_real = 0.29  # Real object height in meters (e.g., 15 cm)
 # ---- Depth estimate (meters) from camera to object ----
-Z = 0.55   # Replace with real distance or depth camera value
+bbox_height = img_h - top_px - bottom_px
+Z = (fy * H_real) / bbox_height
+print("Estimated Z from object size:", Z)
+
 
 # ---- Hand-eye calibration (camera → robot) ----
-# Example rotation matrix (replace!)
 R_cam_to_robot = np.array([
     [ 0.98843447,  0.09635366, -0.11710369],
     [-0.11950864,  0.97028885, -0.21037404],
